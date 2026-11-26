@@ -19,6 +19,13 @@ spec:
           image: emilburzo/nest-rest:SHORT_SHA
           ports:
             - containerPort: 8080
+          # TCP: the API has no GET route to probe
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+          livenessProbe:
+            tcpSocket:
+              port: 8080
 ---
 apiVersion: v1
 kind: Service
