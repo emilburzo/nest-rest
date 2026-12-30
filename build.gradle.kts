@@ -19,11 +19,11 @@ repositories {
 dependencies {
     testImplementation(kotlin("test-junit"))
     implementation("io.ktor:ktor-server-netty:1.4.0")
-    implementation("io.ktor:ktor-jackson:1.4.0")
+    implementation("io.ktor:ktor-jackson:1.6.8")
     implementation("io.ktor:ktor-client-core:1.4.0")
     implementation("io.ktor:ktor-client-cio:1.4.0")
     implementation("com.google.protobuf:protobuf-java:4.37.1")
-    implementation("ch.qos.logback:logback-classic:1.2.3")
+    implementation("ch.qos.logback:logback-classic:1.6.10")
 }
 
 tasks.test {
