@@ -1,4 +1,4 @@
-FROM amazoncorretto:27-alpine
+FROM amazoncorretto:27.0.1-alpine
 
 ENV APPLICATION_USER ktor
 RUN adduser -D -g '' $APPLICATION_USER
