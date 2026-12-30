@@ -22,7 +22,7 @@ dependencies {
     implementation("io.ktor:ktor-jackson:1.4.0")
     implementation("io.ktor:ktor-client-core:1.4.0")
     implementation("io.ktor:ktor-client-cio:1.4.0")
-    implementation("com.google.protobuf:protobuf-java:3.11.0")
+    implementation("com.google.protobuf:protobuf-java:4.37.1")
     implementation("ch.qos.logback:logback-classic:1.2.3")
 }
 
