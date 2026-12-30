@@ -5,12 +5,19 @@ import Structure
 import StructureMode
 import com.google.protobuf.Any
 import com.google.protobuf.ByteString
+import io.ktor.client.*
 import nest.trait.occupancy.OccupancyOuterClass
 import nestlabs.gateway.v1.V1
 import weave.common.Common
 import java.util.*
 
-suspend fun processHomeAway(user: String, structureId: String, structure: Structure, authorization: String): ApiResult {
+suspend fun processHomeAway(
+    client: HttpClient,
+    user: String,
+    structureId: String,
+    structure: Structure,
+    authorization: String
+): ApiResult {
     val newStructureMode = if (structure.mode == StructureMode.HOME) {
         OccupancyOuterClass.StructureModeTrait.StructureMode.STRUCTURE_MODE_HOME
     } else {
@@ -40,6 +47,6 @@ suspend fun processHomeAway(user: String, structureId: String, structure: Struct
         )
     }.build()
 
-    return sendCommand(resourceCommandRequest = resourceCommandRequest, authorization = authorization)
+    return sendCommand(client = client, resourceCommandRequest = resourceCommandRequest, authorization = authorization)
 }
 
