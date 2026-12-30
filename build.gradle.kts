@@ -1,54 +1,45 @@
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-
 plugins {
-    kotlin("jvm") version "1.4.10"
+    kotlin("jvm") version "2.5.0"
     application
-    id("com.github.johnrengelman.shadow") version "6.1.0"
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 group = "com.emilburzo.nest"
 version = "1.0"
 
 repositories {
-    jcenter()
     mavenCentral()
-    maven { url = uri("https://dl.bintray.com/kotlin/kotlinx") }
-    maven { url = uri("https://dl.bintray.com/kotlin/ktor") }
 }
+
+val ktorVersion = "3.6.3"
 
 dependencies {
-    testImplementation(kotlin("test-junit"))
-    implementation("io.ktor:ktor-server-netty:1.4.0")
-    implementation("io.ktor:ktor-jackson:1.4.0")
-    implementation("io.ktor:ktor-client-core:1.4.0")
-    implementation("io.ktor:ktor-client-cio:1.4.0")
+    implementation("io.ktor:ktor-server-netty:$ktorVersion")
+    implementation("io.ktor:ktor-server-call-logging:$ktorVersion")
+    implementation("io.ktor:ktor-server-content-negotiation:$ktorVersion")
+    implementation("io.ktor:ktor-serialization-jackson:$ktorVersion")
+    implementation("io.ktor:ktor-client-cio:$ktorVersion")
     implementation("com.google.protobuf:protobuf-java:4.37.1")
-    implementation("ch.qos.logback:logback-classic:1.2.3")
+    implementation("ch.qos.logback:logback-classic:1.6.10")
+    testImplementation(kotlin("test-junit5"))
+    testImplementation("io.ktor:ktor-client-mock:$ktorVersion")
+    testImplementation("io.ktor:ktor-server-test-host:$ktorVersion")
 }
 
-tasks.test {
-    useJUnit()
-}
-
-tasks.withType<KotlinCompile>() {
-    kotlinOptions.jvmTarget = "1.8"
-}
-
-java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
-}
-
-tasks {
-    named<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar>("shadowJar") {
-        archiveBaseName.set("nest-rest")
-        mergeServiceFiles()
-        manifest {
-            attributes(mapOf("Main-Class" to "ServerKt"))
-        }
-    }
+kotlin {
+    jvmToolchain(21)
 }
 
 application {
-    mainClassName = "ServerKt"
+    mainClass.set("ServerKt")
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
+tasks.shadowJar {
+    archiveBaseName.set("nest-rest")
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE // or the service files are dropped before they're merged
+    mergeServiceFiles()
 }
